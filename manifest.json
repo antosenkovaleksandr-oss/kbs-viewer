@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "generated": "2026-11-29",
+  "base": "https://kbssoft.ru/KBStudioCad/",
+  "fonts": [
+    {
+      "name": "Arias.ttf",
+      "path": "Fonts/Arias.ttf",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Arias.ttf",
+      "sha256": "908f6ab384af85cfa83cc05f0a4bfa4460bebe6a67c3ebdb84f2d92295038b87",
+      "size": 353152,
+      "license": "ofl",
+      "source": "https://github.com/google/fonts/tree/main/ofl/arimo",
+      "note": "Наш шрифт: Arimo (OFL 1.1), контуры и lsb x1.041164, высота заглавных как у Arial"
+    },
+    {
+      "name": "Gost2304A.shx",
+      "path": "Fonts/Gost2304A.shx",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Gost2304A.shx",
+      "sha256": "29abb0cd5f7fec6cb1af27c713473aa25cefe80733031bbdd671561e47d3c6f5",
+      "size": 30801,
+      "license": "unknown",
+      "source": "https://www.spds.ru/download/utilites/fonts.html",
+      "note": "Ограниченная версия: имя файла наше, внутри ГОСТ 2.304-81; настоящая пересборка в бэклоге"
+    },
+    {
+      "name": "CS_Gost2304.shx",
+      "path": "Fonts/Vendor/CSoft/CS_Gost2304.shx",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Vendor/CSoft/CS_Gost2304.shx",
+      "sha256": "29abb0cd5f7fec6cb1af27c713473aa25cefe80733031bbdd671561e47d3c6f5",
+      "size": 30801,
+      "license": "public-download",
+      "source": "https://www.spds.ru/download/utilites/fonts.html",
+      "note": "Nanosoft/CSoft: выложен публично, без текста лицензии"
+    },
+    {
+      "name": "CS_Gost2304A.shx",
+      "path": "Fonts/Vendor/CSoft/CS_Gost2304A.shx",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Vendor/CSoft/CS_Gost2304A.shx",
+      "sha256": "bb4c1941f18698f7d043fbb4fc6a41246e9b3ff285a37962043648e4d1ad6da3",
+      "size": 18078,
+      "license": "public-download",
+      "source": "https://www.spds.ru/download/utilites/fonts.html",
+      "note": "Nanosoft/CSoft, вариант А"
+    },
+    {
+      "name": "GOST2304A_1.ttf",
+      "path": "Fonts/Vendor/Magma/GOST2304A_1.ttf",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Vendor/Magma/GOST2304A_1.ttf",
+      "sha256": "063225d54ba43254fb8339b79511817397b383723d32eea1df884fcda2b94247",
+      "size": 128260,
+      "license": "public-download",
+      "source": "https://www.spds.ru/download/utilites/fonts.html",
+      "note": "© Magma Computer, распространяется в архиве CSoft; условий отдельно не найдено"
+    },
+    {
+      "name": "GOST Common.ttf",
+      "path": "Fonts/Vendor/Autodesk/GOST Common.ttf",
+      "url": "https://kbssoft.ru/KBStudioCad/Fonts/Vendor/Autodesk/GOST%20Common.ttf",
+      "sha256": "be6947b5069faea669a3616320ba939292aa61be1188c3e19709c7929c617cd6",
+      "size": 135364,
+      "license": "vendor",
+      "source": "https://www.autodesk.com",
+      "note": "© Autodesk, 1997-1998; в поставку не входит"
+    },
+    {
+      "name": "ltypeshp.shx",
+      "path": "Shapes/ltypeshp.shx",
+      "url": "https://kbssoft.ru/KBStudioCad/Shapes/ltypeshp.shx",
+      "sha256": "abc1e60054ae322362e77151f1936c02d316352fc2543776fc8c9031a8191459",
+      "size": 130,
+      "license": "public-download",
+      "source": "",
+      "note": "Фигуры для сложных типов линий"
+    }
+  ]
+}
