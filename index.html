@@ -22,12 +22,15 @@
     #drop { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
             background: #1b1d21cc; border: 2px dashed #4a4f57; font-size: 18px; }
     #drop.on { display: flex; }
+    /* полный экран: страница и есть панель */
+    html:fullscreen { background: #1b1d21; }
   </style>
 </head>
 <body>
   <div id="bar">
     <label>Открыть DWG<input id="file" type="file" accept=".dwg" hidden></label>
     <button id="fit">Вписать (двойной клик)</button>
+    <button id="full">Во весь экран</button>
     <span id="name">чертёж не открыт</span>
     <span id="status"></span>
   </div>
@@ -36,7 +39,6 @@
     <div id="hint">колесо — зум, перетаскивание — панорама, двойной клик — вписать</div>
     <div id="drop">отпустите файл DWG</div>
   </div>
-
   <!-- Сборка для GitHub Pages: файлы лежат в корне репозитория (при загрузке
        через браузер GitHub не сохраняет вложенные папки), поэтому адреса
        заданы явно. На kbssoft.ru используется раскладка pkg/ + Fonts/. -->
@@ -48,6 +50,7 @@
       fontsMap: { 'Arias.ttf': './Arias.ttf', 'Gost2304A.shx': './Gost2304A.shx' }
     };
   </script>
-  <script type="module" src="./viewer.js?v=9"></script>
+  <script type="module" src="./viewer.js?v=10"></script>
 </body>
 </html>
+

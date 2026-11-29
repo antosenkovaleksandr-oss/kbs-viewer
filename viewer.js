@@ -6,7 +6,7 @@
 //   * рисование на Canvas2D;
 //   * зум, панорама.
 
-window.__kbsVersion = 9;
+window.__kbsVersion = 10;
 
 // Адреса файлов и id элементов. По умолчанию — рядом с viewer.js и обычные id;
 // на чужой странице (Тильда) они могут совпасть с чужими — тогда их задают
@@ -14,7 +14,6 @@ window.__kbsVersion = 9;
 const CFG = window.KBS || {};
 const IDS = CFG.ids || {};
 const byId = (key, fallback) => document.getElementById(IDS[key] || fallback);
-
 const canvas = byId('canvas', 'cv');
 const ctx = canvas.getContext('2d');
 const statusEl = byId('status', 'status');
@@ -526,6 +525,30 @@ window.addEventListener('drop', async (e) => {
 });
 
 window.addEventListener('resize', resize);
+
+// Полный экран: разворачиваем не холст, а всю панель — вместе с кнопками,
+// иначе из полного экрана нечем выйти. Цель — элемент из `ids.panel`,
+// а если его нет (страница-демо) — весь документ.
+const fsBtn = document.getElementById(IDS.full || 'full');
+const fsTarget = () => (IDS.panel && document.getElementById(IDS.panel)) || document.documentElement;
+function fsSync() {
+  if (fsBtn) fsBtn.textContent = document.fullscreenElement ? 'Выйти из полного экрана' : 'Во весь экран';
+}
+if (fsBtn) {
+  fsBtn.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await fsTarget().requestFullscreen();
+    } catch (e) {
+      statusEl.textContent = 'полный экран: ' + ((e && e.message) || e);
+    }
+  });
+}
+document.addEventListener('fullscreenchange', () => {
+  fsSync();
+  // размеры холста меняются — пересчитываем канву и перерисовываем
+  setTimeout(resize, 60);
+});
 // ── старт ────────────────────────────────────────────────────────────
 
 window.__draw = draw;            // для проверок инструментами
