@@ -6,20 +6,24 @@
 //   * рисование на Canvas2D;
 //   * зум, панорама.
 
-window.__kbsVersion = 8;
+window.__kbsVersion = 9;
 
-const canvas = document.getElementById('cv');
-const ctx = canvas.getContext('2d');
-const statusEl = document.getElementById('status');
-const nameEl = document.getElementById('name');
-const dropEl = document.getElementById('drop');
-
-// Адреса файлов. По умолчанию — рядом с viewer.js; при размещении на чужом
-// хостинге (Тильда отдаёт файлы по «хешированным» путям, каждый в своей папке)
-// их можно задать явно через `window.KBS` перед подключением скрипта:
-//   window.KBS = { pkg, wasm, manifest, fonts, fontsMap }.
-const SELF = new URL('.', import.meta.url);
+// Адреса файлов и id элементов. По умолчанию — рядом с viewer.js и обычные id;
+// на чужой странице (Тильда) они могут совпасть с чужими — тогда их задают
+// через `window.KBS.ids`: { canvas, status, name, drop, file, fit }.
 const CFG = window.KBS || {};
+const IDS = CFG.ids || {};
+const byId = (key, fallback) => document.getElementById(IDS[key] || fallback);
+
+const canvas = byId('canvas', 'cv');
+const ctx = canvas.getContext('2d');
+const statusEl = byId('status', 'status');
+const nameEl = byId('name', 'name');
+const dropEl = byId('drop', 'drop');
+
+// Откуда брать файлы, если адреса не заданы явно:
+//   window.KBS = { pkg, wasm, manifest, fonts, fontsMap, ids }.
+const SELF = new URL('.', import.meta.url);
 // Адреса из конфигурации могут быть относительными — считаем их от страницы
 // (document.baseURI), как ожидает человек, а не от папки скрипта.
 const abs = (u) => new URL(u, document.baseURI).href;
@@ -467,13 +471,13 @@ async function openUrl(url) {
   openBuffer(await res.arrayBuffer(), url.split('/').pop());
 }
 
-document.getElementById('file').addEventListener('change', async (ev) => {
+document.getElementById(IDS.file || 'file').addEventListener('change', async (ev) => {
   const f = ev.target.files?.[0];
   if (!f) return;
   openBuffer(await f.arrayBuffer(), f.name);
 });
 
-document.getElementById('fit').addEventListener('click', fit);
+document.getElementById(IDS.fit || 'fit').addEventListener('click', fit);
 canvas.addEventListener('dblclick', fit);
 
 // зум колесом вокруг курсора
